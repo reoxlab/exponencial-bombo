@@ -260,7 +260,7 @@ def modelo_exponencial_bombo():
             sumar(audio, ruido(0.12, 0.30, True, 300 + k), inicio)
         sumar(audio, nota(110 * (1.5 ** (k % 4)), 0.4, "seno", 0.16, 0.3), inicio)
     x = np.linspace(0, 1, 800)
-    series = [{"xs": x, "ys": np.exp(-x * 0.8 / tau), "etiqueta": "e^(−t/τ), τ = 0,12 s"},
+    series = [{"xs": x, "ys": np.exp(-x * 0.8 / tau), "etiqueta": "e^(−t/tau), tau = 0,12 s"},
               {"xs": x, "ys": normaliza(np.sin(2 * np.pi * 6 * x) * np.exp(-x * 0.8 / tau)),
                "etiqueta": "el golpe: 55 Hz", "desde": 10}]
     f_medida = frecuencia_fft(golpe[int(0.05 * SR):int(0.35 * SR)])
@@ -269,12 +269,12 @@ def modelo_exponencial_bombo():
         "¿Cuántas notas esconde una exponencial?", "Al final, su caída medida en ms",
         "Simulado con Python", "curvas", {"series": series, "barrido": 0.625}, audio,
         ("Una exponencial cayendo: eso es un bombo", "f inicial 55 Hz · La1"),
-        ("τ manda en cuánto dura el golpe", "τ = 0,12 s"),
+        ("tau manda en cuánto dura el golpe", "tau = 0,12 s"),
         "Y cae más rápido de lo que parece…",
-        ("Con τ chico golpea; con τ grande, zumba", f"−20 dB en {fmt(t_menos20,0)} ms"),
+        ("Con tau chico golpea; con tau grande, zumba", f"−20 dB en {fmt(t_menos20,0)} ms"),
         ("El bombo es una exponencial con tono", f"−20 dB en {fmt(t_menos20,0)} ms medidos"),
         f"−20 dB en {fmt(t_menos20,0)} ms",
-        ["golpe = sen(2π·55·t) · e^(−t/τ)", "τ = 0,12  # s"],
+        ["golpe = sen(2π·55·t) · e^(−t/tau)", "tau = 0,12  # s"],
         {"tau_s": tau, "caida_menos20db_ms": round(t_menos20, 1), "f_medida_hz": round(f_medida, 1)},
         [("caída ≈276 ms", 240 < t_menos20 < 320), ("f≈55 Hz", abs(f_medida - 55) < 6)])
 
